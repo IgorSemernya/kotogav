@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отель для кошек "КОТОГАВ" - Премиум</title>
+    <!-- Подключение Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Настройка шрифта и кастомных цветов для уютного дизайна -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc; /* Очень светлый фон */
+        }
+        /* Кастомные цвета: Темный для текста, Теплый Абрикос для акцентов */
+        .color-primary { background-color: #262626; } /* Black/Slate */
+        .color-accent { background-color: #f97316; } /* Orange-600 (Теплый акцент) */
+        .text-primary { color: #262626; }
+        .text-accent { color: #f97316; }
+        .btn-primary { 
+            background-color: #f97316;
+            color: white;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 15px -3px rgba(249, 115, 22, 0.4);
+        }
+        .btn-primary:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -3px rgba(249, 115, 22, 0.6);
+        }
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        .input-focus:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+        }
+        .custom-shadow {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        /* Стили для Hero-секции с фоновым изображением */
+        .hero-background {
+            background-image: url('https://ngs.ru/html-to-img/og/4E5u5MCsCN6zTHRsCnVFxg/article-id6127516-16x9.jpg?1733889833');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-background::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); /* Затемнение для контраста текста */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. Хедер (Header) - Sticky -->
+    <header class="bg-white custom-shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Логотип/Название сайта -->
+                <a href="#" class="flex-shrink-0 flex items-center space-x-2">
+                    <span class="text-3xl font-extrabold text-primary tracking-tight">КОТОГАВ</span>
+                    <span class="text-xl font-medium text-accent">Отель для кошек</span>
+                </a>
+                
+                <!-- Навигация (Меню) -->
+                <nav class="hidden md:flex space-x-7 items-center">
+                    <a href="#main" class="text-gray-600 hover:text-accent font-medium transition duration-150">Главная</a>
+                    <a href="#about" class="text-gray-600 hover:text-accent font-medium transition duration-150">О компании</a>
+                    <a href="#catalog" class="text-gray-600 hover:text-accent font-medium transition duration-150">Каталог услуг</a>
+                    <a href="#news" class="text-gray-600 hover:text-accent font-medium transition duration-150">Новости</a>
+                    <a href="#contact" class="text-gray-600 hover:text-accent font-medium transition duration-150">Напишите нам</a>
+                    <a href="#booking" class="px-5 py-2 rounded-full btn-primary font-semibold text-sm">Бронирование</a>
+                </nav>
+
+                <!-- Кнопка мобильного меню -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-500 hover:text-primary hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent">
+                    <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное меню (Скрыто по умолчанию) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#main" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:text-white hover:bg-accent transition">Главная</a>
+                <a href="#about" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:text-white hover:bg-accent transition">О компании</a>
+                <a href="#catalog" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:text-white hover:bg-accent transition">Каталог услуг</a>
+                <a href="#news" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:text-white hover:bg-accent transition">Новости</a>
+                <a href="#contact" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:text-white hover:bg-accent transition">Напишите нам</a>
+                <a href="#booking" class="block mt-2 px-3 py-2 rounded-lg text-center btn-primary text-base font-medium">Бронирование</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- 2.1. Секция Главная (Hero) - с фоновым изображением -->
+        <section id="main" class="hero-background py-32 md:py-48">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center hero-content">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
+                        Лучший отель для вашего любимого <span class="text-yellow-400">котика</span>
+                    </h1>
+                    <p class="text-xl text-gray-200 max-w-3xl mx-auto mb-10 drop-shadow-md">
+                        Обеспечим вашему питомцу заботливый уход, уютные апартаменты и ветеринарное сопровождение, пока вы в отъезде.
+                    </p>
+                </div>
+                
+                <a href="#booking" class="inline-flex items-center justify-center px-10 py-4 text-lg font-bold rounded-full btn-primary shadow-xl">
+                    Забронировать номер сейчас
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2.2. Секция О компании (About) -->
+        <section id="about" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">О нашей заботе</h2>
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="order-2 md:order-1">
+                        <h3 class="text-3xl font-bold text-primary mb-4">Больше, чем просто гостиница</h3>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Мы понимаем, что кошка — это член семьи. Поэтому наш подход основан на максимальном внимании к деталям: от чистейших апартаментов до индивидуально подобранного рациона. Наши сотрудники — дипломированные фелинологи, которые обеспечат вашему питомцу полный комфорт.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2 mt-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span>Круглосуточный уход и видеонаблюдение.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2 mt-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span>Индивидуальные программы питания и развлечений.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2 mt-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span>Прямое сотрудничество с ветеринарными клиниками.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Изображение/Плейсхолдер -->
+                    <div class="order-1 md:order-2 h-96 bg-gray-200 rounded-2xl custom-shadow overflow-hidden border-4 border-white shadow-xl">
+                        <!-- Реалистичный плейсхолдер - Кот в номере -->
+                        <img src="https://i.pinimg.com/originals/18/53/39/1853397b9d7c0a632b2d8b6a99473f89.jpg" alt="Кот в роскошных апартаментах отеля" class="w-full h-full object-cover transition duration-500 ease-in-out hover:opacity-90">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.3. Секция Каталог услуг (Catalog) -->
+        <section id="catalog" class="py-20 bg-gray-50 border-t border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">Выберите идеальный номер</h2>
+                
+                <!-- Карточки услуг -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Услуга 1: Номер Стандарт -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover border border-gray-100">
+                        <div class="h-48 bg-gray-300 flex items-center justify-center text-gray-500">
+                            <!-- Реалистичный плейсхолдер - Стандартный бокс -->
+                            <img src="https://placehold.co/600x400/F97316/FFFFFF?text=Стандартный+Бокс" alt="Номер Стандарт" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-2xl font-semibold text-primary mb-1 truncate">Номер Стандарт</h4>
+                            <p class="text-xl font-bold text-accent mb-4">1200 ₽ <span class="text-sm font-normal text-gray-500">/ сутки</span></p>
+                            <p class="text-sm text-gray-600 h-12 overflow-hidden">
+                                Уютный бокс с лежанкой, игрушками, двухразовым питанием и ежедневным клинингом. 
+                            </p>
+                            <button class="mt-6 w-full px-4 py-3 rounded-xl btn-primary text-base font-bold">
+                                Забронировать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 2: Номер Комфорт -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover border border-gray-100">
+                        <div class="h-48 bg-gray-300 flex items-center justify-center text-gray-500">
+                            <!-- Реалистичный плейсхолдер - Комфортный номер -->
+                            <img src="https://placehold.co/600x400/FACC15/262626?text=Комфорт+с+окном" alt="Номер Комфорт" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-2xl font-semibold text-primary mb-1 truncate">Номер Комфорт</h4>
+                            <p class="text-xl font-bold text-accent mb-4">1800 ₽ <span class="text-sm font-normal text-gray-500">/ сутки</span></p>
+                            <p class="text-sm text-gray-600 h-12 overflow-hidden">
+                                Увеличенная площадь, когтеточка, индивидуальное внимание сотрудника дважды в день.
+                            </p>
+                            <button class="mt-6 w-full px-4 py-3 rounded-xl btn-primary text-base font-bold">
+                                Забронировать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 3: VIP Номер (Люкс) -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover border border-gray-100">
+                        <div class="h-48 bg-gray-300 flex items-center justify-center text-gray-500">
+                            <!-- Реалистичный плейсхолдер - Роскошный Люкс -->
+                            <img src="https://placehold.co/600x400/059669/FFFFFF?text=VIP+Люкс+Панорама" alt="Номер Люкс" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-2xl font-semibold text-primary mb-1 truncate">Номер Люкс</h4>
+                            <p class="text-xl font-bold text-accent mb-4">2500 ₽ <span class="text-sm font-normal text-gray-500">/ сутки</span></p>
+                            <p class="text-sm text-gray-600 h-12 overflow-hidden">
+                                Панорамное окно, онлайн-видеонаблюдение, мягкий диван и премиальный корм.
+                            </p>
+                            <button class="mt-6 w-full px-4 py-3 rounded-xl btn-primary text-base font-bold">
+                                Забронировать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 4: Уход и Груминг -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover border border-gray-100">
+                        <div class="h-48 bg-gray-300 flex items-center justify-center text-gray-500">
+                            <!-- Реалистичный плейсхолдер - Груминг/Уход -->
+                            <img src="https://placehold.co/600x400/93C5FD/262626?text=Профессиональный+Уход" alt="Услуги Груминга" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-2xl font-semibold text-primary mb-1 truncate">Уход и Груминг</h4>
+                            <p class="text-xl font-bold text-accent mb-4">от 1500 ₽ <span class="text-sm font-normal text-gray-500">/ услуга</span></p>
+                            <p class="text-sm text-gray-600 h-12 overflow-hidden">
+                                Полный комплекс услуг: стрижка когтей, чистка ушей, вычесывание, спа-процедуры.
+                            </p>
+                            <button class="mt-6 w-full px-4 py-3 rounded-xl btn-primary text-base font-bold">
+                                Подробнее
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.4. Секция Бронирование (Booking) -->
+        <section id="booking" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12">Быстрое бронирование</h2>
+                <div class="max-w-xl mx-auto bg-white p-8 md:p-10 rounded-2xl custom-shadow border border-gray-100">
+                    <p class="text-gray-600 mb-8 text-center">Оставьте заявку, и наш менеджер свяжется с вами для уточнения деталей.</p>
+                    
+                    <form id="bookingForm" onsubmit="handleBooking(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Дата начала -->
+                            <div>
+                                <label for="booking-start-date" class="block text-sm font-medium text-gray-700 mb-1">Дата заезда</label>
+                                <input type="date" id="booking-start-date" name="start-date" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus">
+                            </div>
+                            <!-- Дата окончания -->
+                            <div>
+                                <label for="booking-end-date" class="block text-sm font-medium text-gray-700 mb-1">Дата выезда</label>
+                                <input type="date" id="booking-end-date" name="end-date" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus">
+                            </div>
+                        </div>
+
+                        <!-- Количество кошек и тип номера -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="cat-count" class="block text-sm font-medium text-gray-700 mb-1">Количество кошек</label>
+                                <input type="number" id="cat-count" name="cat-count" min="1" max="10" value="1" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus">
+                            </div>
+                            <div>
+                                <label for="room-type" class="block text-sm font-medium text-gray-700 mb-1">Тип номера</label>
+                                <select id="room-type" name="room-type" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus appearance-none bg-white">
+                                    <option value="standard">Стандарт (1200 ₽)</option>
+                                    <option value="comfort">Комфорт (1800 ₽)</option>
+                                    <option value="luxury">Люкс (2500 ₽)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="booking-email" class="block text-sm font-medium text-gray-700 mb-1">Email для подтверждения *</label>
+                            <input type="email" id="booking-email" name="booking-email" required placeholder="your@email.com" class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl btn-primary font-bold text-lg">
+                            Отправить заявку на бронирование
+                        </button>
+                    </form>
+
+                    <div id="booking-message" class="mt-6 text-center text-lg font-semibold hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.5. Секция Новости (News) -->
+        <section id="news" class="py-20 bg-gray-50 border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">Наши новости и акции</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Новость 1 -->
+                    <article class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover">
+                        <div class="h-48 bg-gray-200">
+                            <!-- Реалистичный плейсхолдер - Открытие VIP-зала -->
+                            <img src="https://placehold.co/600x300/FACC15/262626?text=Открытие+VIP-Зала" alt="Открытие VIP-зала" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <time datetime="2025-05-15" class="text-xs font-semibold text-accent block mb-1">15 Мая 2025</time>
+                            <h4 class="text-xl font-semibold text-primary mb-2 hover:text-accent transition cursor-pointer">Открытие нового VIP-зала</h4>
+                            <p class="text-sm text-gray-600 line-clamp-3">
+                                Мы рады сообщить об открытии нашего нового VIP-зала с увеличенными апартаментами и панорамными окнами для ваших любимцев.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Новость 2 -->
+                    <article class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover">
+                        <div class="h-48 bg-gray-200">
+                            <!-- Реалистичный плейсхолдер - Акция Happy Hours -->
+                            <img src="https://placehold.co/600x300/F97316/FFFFFF?text=Счастливые+Часы" alt="Акция Happy Hours" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <time datetime="2025-05-10" class="text-xs font-semibold text-accent block mb-1">10 Мая 2025</time>
+                            <h4 class="text-xl font-semibold text-primary mb-2 hover:text-accent transition cursor-pointer">Акция "Счастливые часы"</h4>
+                            <p class="text-sm text-gray-600 line-clamp-3">
+                                Только на этой неделе скидка 20% на все услуги груминга! Забронируйте время заранее, количество мест ограничено.
+                            </p>
+                        </div>
+                    </article>
+                    
+                    <!-- Новость 3 -->
+                    <article class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover">
+                        <div class="h-48 bg-gray-200">
+                            <!-- Реалистичный плейсхолдер - Новый ветеринар -->
+                            <img src="https://placehold.co/600x300/6EE7B7/262626?text=Наш+Ветеринар" alt="Новый ветеринар" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <time datetime="2025-05-01" class="text-xs font-semibold text-accent block mb-1">01 Мая 2025</time>
+                            <h4 class="text-xl font-semibold text-primary mb-2 hover:text-accent transition cursor-pointer">Новый ветеринарный партнер</h4>
+                            <p class="text-sm text-gray-600 line-clamp-3">
+                                К нашей команде присоединился доктор Иванов, специалист по неонатологии и пожилым кошкам.
+                            </p>
+                        </div>
+                    </article>
+                    
+                    <!-- Новость 4 -->
+                    <article class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover">
+                        <div class="h-48 bg-gray-200">
+                            <!-- Реалистичный плейсхолдер - Обновление меню -->
+                            <img src="https://placehold.co/600x300/93C5FD/262626?text=Премиум+Корм" alt="Обновление меню" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <time datetime="2025-04-25" class="text-xs font-semibold text-accent block mb-1">25 Апреля 2025</time>
+                            <h4 class="text-xl font-semibold text-primary mb-2 hover:text-accent transition cursor-pointer">Обновление меню питания</h4>
+                            <p class="text-sm text-gray-600 line-clamp-3">
+                                В наш рацион добавлено несколько новых видов премиальных кормов от ведущих мировых производителей.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.6. Секция Напишите нам (Contact) - Более крупная и центрированная форма -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12">Свяжитесь с нами</h2>
+                <div class="max-w-lg mx-auto bg-gray-50 p-8 md:p-10 rounded-2xl custom-shadow border border-gray-200">
+                    <p class="text-gray-600 mb-8 text-center">Мы ответим в течение 1 часа. Задайте любой вопрос по услугам или бронированию.</p>
+                    
+                    <form id="feedbackForm" onsubmit="handleFeedback(event)">
+                        
+                        <div class="mb-5">
+                            <label for="feedback-name" class="block text-sm font-medium text-gray-700 mb-1">Имя *</label>
+                            <input type="text" id="feedback-name" name="name" required placeholder="Ваше имя" class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus">
+                        </div>
+
+                        <div class="mb-5">
+                            <label for="feedback-email" class="block text-sm font-medium text-gray-700 mb-1">Адрес электронной почты *</label>
+                            <input type="email" id="feedback-email" name="email" required placeholder="email@example.com" class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus">
+                        </div>
+
+                        <div class="mb-5">
+                            <label for="feedback-phone" class="block text-sm font-medium text-gray-700 mb-1">Номер телефона *</label>
+                            <input type="tel" id="feedback-phone" name="phone" required placeholder="+7 (999) 123-45-67" class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus">
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Способ получения сообщений *</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center text-gray-700">
+                                    <input type="checkbox" name="contact-method" value="mail" class="h-4 w-4 text-accent border-gray-300 rounded focus:ring-accent">
+                                    <span class="ml-2">Почта</span>
+                                </label>
+                                <label class="flex items-center text-gray-700">
+                                    <input type="checkbox" name="contact-method" value="sms" class="h-4 w-4 text-accent border-gray-300 rounded focus:ring-accent">
+                                    <span class="ml-2">SMS</span>
+                                </label>
+                                <label class="flex items-center text-gray-700">
+                                    <input type="checkbox" name="contact-method" value="whatsapp" class="h-4 w-4 text-accent border-gray-300 rounded focus:ring-accent">
+                                    <span class="ml-2">WhatsApp сообщение</span>
+                                </label>
+                            </div>
+                            <p id="contact-method-error" class="text-red-500 text-xs mt-2 hidden font-medium">Пожалуйста, выберите хотя бы один способ связи.</p>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="feedback-message" class="block text-sm font-medium text-gray-700 mb-1">Сообщение *</label>
+                            <textarea id="feedback-message" name="message" rows="4" required placeholder="Ваше сообщение..." class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 input-focus resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl btn-primary font-bold text-lg">
+                            Отправить сообщение
+                        </button>
+                    </form>
+
+                    <div id="feedback-message-status" class="mt-6 text-center text-lg font-semibold hidden"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. Футер (Footer) -->
+    <footer class="bg-gray-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Контакты -->
+                <div>
+                    <h5 class="text-xl font-bold text-accent mb-4">КОТОГАВ</h5>
+                    <p class="text-sm text-gray-400">Москва, ул. Кошачья, 15</p>
+                    <p class="text-sm text-gray-400 mt-2">Тел: +7 (495) 123-45-67</p>
+                    <p class="text-sm text-gray-400">Email: info@kotogav.ru</p>
+                </div>
+
+                <!-- Ссылки -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Навигация</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-accent transition">О компании</a></li>
+                        <li><a href="#catalog" class="text-gray-400 hover:text-accent transition">Каталог</a></li>
+                        <li><a href="#news" class="text-gray-400 hover:text-accent transition">Новости</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-accent transition">Связь с нами</a></li>
+                    </ul>
+                </div>
+
+                <!-- Правовая информация -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Информация</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition">Политика конфиденциальности</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition">Условия использования сайта</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition">Карта сайта</a></li>
+                    </ul>
+                </div>
+
+                <!-- Соцсети -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Мы в соцсетях</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" target="_blank" class="text-gray-400 hover:text-accent transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.4 11.2 6 13.8 6c1.24 0 2.2.14 2.5.2v2.4h-1.6c-1.6 0-1.9.8-1.9 1.9V12h3.2l-.5 3h-2.7v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+                        </a>
+                        <a href="#" target="_blank" class="text-gray-400 hover:text-accent transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21.54 7.03s-.2-.79-.54-1.14c-.45-.48-.99-.66-1.69-.7C17.74 5 12 5 12 5s-5.74 0-7.31.19c-.7.04-1.24.22-1.69.7-.34.35-.54 1.14-.54 1.14S2 9.19 2 12s0 4.97.46 5.47c.34.35.9.54 1.69.7 1.57.19 7.31.19 7.31.19s5.74 0 7.31-.19c.7-.04 1.24-.22 1.69-.7.34-.35.54-1.14.54-1.14S22 14.81 22 12s0-4.97-.46-5.47zM10 15.2v-6.4l5.2 3.2-5.2 3.2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center">
+                <p class="text-sm text-gray-400">&copy; 2025 ООО «КОТОГАВ». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript для обработки форм и мобильного меню -->
+    <script>
+        // Функция для переключения мобильного меню
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // ======================================================================
+        // 1. Логика формы Бронирования (Имитация отправки)
+        // ======================================================================
+        function handleBooking(event) {
+            event.preventDefault();
+            const form = event.target;
+            const messageDiv = document.getElementById('booking-message');
+            
+            // В реальном проекте здесь будет AJAX-запрос
+            messageDiv.textContent = `✅ Заявка на бронирование успешно отправлена! Менеджер свяжется с вами в ближайшее время.`;
+            messageDiv.classList.remove('hidden', 'text-red-500');
+            messageDiv.classList.add('text-green-600');
+            form.reset();
+        }
+
+        // ======================================================================
+        // 2. Логика формы Обратной связи (Имитация отправки с валидацией)
+        // ======================================================================
+        function handleFeedback(event) {
+            event.preventDefault();
+            const form = event.target;
+            const messageDiv = document.getElementById('feedback-message-status');
+            const phoneInput = form['feedback-phone'];
+            const contactMethods = form.querySelectorAll('input[name="contact-method"]:checked');
+            const contactMethodError = document.getElementById('contact-method-error');
+
+            // 1. Валидация: Проверка, что выбран хотя бы один способ связи
+            if (contactMethods.length === 0) {
+                contactMethodError.classList.remove('hidden');
+                messageDiv.classList.add('hidden');
+                return;
+            } else {
+                contactMethodError.classList.add('hidden');
+            }
+
+            // 2. Валидация: Очистка номера телефона и проверка длины (минимум 5 цифр)
+            const rawPhone = phoneInput.value;
+            const cleanedPhone = rawPhone.replace(/\D/g, ''); 
+
+            if (cleanedPhone.length < 5) {
+                messageDiv.textContent = `❌ Ошибка: Введите корректный номер телефона (минимум 5 цифр).`;
+                messageDiv.classList.remove('hidden', 'text-green-600');
+                messageDiv.classList.add('text-red-500');
+                return;
+            }
+
+            // 3. Имитация успешной отправки (в реальном проекте здесь будет AJAX на kotogav-feedback.php)
+            const data = {
+                name: form['feedback-name'].value,
+                email: form['feedback-email'].value,
+                phone_cleaned: cleanedPhone, 
+                message: form['feedback-message'].value,
+                contact_methods: Array.from(contactMethods).map(cb => cb.value),
+            };
+
+            console.log("Данные, которые будут отправлены в WordPress плагин:", data);
+
+            messageDiv.textContent = `✅ Сообщение успешно отправлено! Мы свяжемся с вами. Ваш телефон в системе: ${data.phone_cleaned}.`;
+            messageDiv.classList.remove('hidden', 'text-red-500');
+            messageDiv.classList.add('text-green-600');
+            form.reset();
+        }
+    </script>
+</body>
+</html>
